@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramos Auto Peças — Sorocaba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon" href="imagens/favicon.ico.png" type="image/x-icon">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --offwhite: #f2f0ed;
+      --gray: #8a8680;
+      --mid: #c8c4be;
+      --accent: #d4420a;
+      --line: rgba(138, 134, 128, 0.2);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--offwhite);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(212, 66, 10, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s;
+    }
+
+    body:hover .cursor {
+      opacity: 1;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s, background 0.4s, padding 0.4s;
+    }
+
+    nav.scrolled {
+      border-color: var(--line);
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 18px 48px;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--offwhite);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--offwhite);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 48px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 8vw, 120px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--offwhite);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s forwards;
+    }
+
+    .hero-title .line2 {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 32px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 340px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s forwards;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #bf3a08;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--offwhite);
+      border-color: var(--offwhite);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 30%);
+      z-index: 1;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(80%) contrast(1.1);
+      opacity: 0.55;
+      animation: zoomIn 1.2s 0s both;
+    }
+
+    /* Fallback: SVG abstract engine visual */
+    .hero-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Rating badge */
+    .rating-badge {
+      position: absolute;
+      bottom: 80px;
+      right: 48px;
+      z-index: 10;
+      border: 1px solid var(--line);
+      padding: 20px 28px;
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+
+    .rating-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--offwhite);
+    }
+
+    .rating-num span {
+      color: var(--accent);
+    }
+
+    .rating-stars {
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin: 4px 0;
+    }
+
+    .rating-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 0 48px;
+    }
+
+    /* Ticker */
+    .ticker {
+      padding: 18px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 64px;
+      animation: ticker 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gray);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ticker-item::before {
+      content: '●';
+      color: var(--accent);
+      font-size: 6px;
+    }
+
+    /* Section */
+    section {
+      padding: 100px 48px;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 48px;
+      background: var(--accent);
+    }
+
+    /* Services */
+    .services {
+      background: var(--black);
+    }
+
+    .services-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 5vw, 68px);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      max-width: 500px;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+    }
+
+    .service-card {
+      padding: 40px 36px;
+      border-right: 1px solid var(--line);
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:last-child {
+      border-right: none;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 28px;
+    }
+
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .service-name {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 4vw, 60px);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      letter-spacing: 0.02em;
+      color: var(--offwhite);
+      line-height: 1;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      text-align: right;
+      max-width: 160px;
+      line-height: 1.4;
+    }
+
+    /* Reviews */
+    .reviews {
+      background: rgba(255, 255, 255, 0.015);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 48px;
+    }
+
+    .review-card {
+      background: var(--black);
+      padding: 36px;
+      transition: background 0.3s;
+    }
+
+    .review-card:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .review-stars {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .review-author {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    /* Contact / Footer */
+    .contact {
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 64px;
+      margin-top: 48px;
+    }
+
+    .contact-brand .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .contact-brand .logo span {
+      color: var(--accent);
+    }
+
+    .contact-brand p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .contact-col h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .contact-item .icon {
+      color: var(--accent);
+      font-size: 14px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .contact-item p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .contact-item a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item a:hover {
+      color: var(--offwhite);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .hours-row .day {
+      color: var(--gray);
+    }
+
+    .hours-row .time {
+      color: var(--mid);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+    }
+
+    .hours-row .closed {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+    }
+
+    .footer-bar {
+      margin-top: 80px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bar p {
+      font-size: 11px;
+      color: var(--gray);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-bar .maps-link {
+      font-size: 11px;
+      color: var(--gray);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .footer-bar .maps-link:hover {
+      color: var(--accent);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(1.06);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Vertical text */
+    .vert-text {
+      writing-mode: vertical-rl;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      animation: fadeUp 1s 1s forwards;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left {
+        padding: 120px 24px 80px;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      section {
+        padding: 72px 24px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bar {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .rating-badge {
+        right: 20px;
+        bottom: 20px;
+      }
+
+      .vert-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#">RAMOS<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Est. Sorocaba, SP — Desde sempre</p>
+      <h1 class="hero-title">
+        RAMOS<br>
+        <span class="line2">AUTO</span><br>
+        PEÇAS
+      </h1>
+      <p class="hero-sub">Peças, acessórios e troca de óleo para carro e moto. Atendimento especializado, estoque
+        completo e preço justo em Sorocaba.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/5515996123402" class="btn-primary" target="_blank">WhatsApp</a>
+        <a href="#contato" class="btn-ghost">Ver endereço →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual">
+        <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d4420a" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d4420a" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="600" height="700" fill="url(#g2)" />
+          <!-- Gear large -->
+          <g transform="translate(300,350)" opacity="0.12">
+            <circle cx="0" cy="0" r="160" fill="none" stroke="#f2f0ed" stroke-width="1" />
+            <circle cx="0" cy="0" r="80" fill="none" stroke="#f2f0ed" stroke-width="1" />
+            <circle cx="0" cy="0" r="24" fill="none" stroke="#d4420a" stroke-width="2" />
+            <!-- Teeth -->
+            <g stroke="#f2f0ed" stroke-width="2">
+              <line x1="0" y1="-160" x2="0" y2="-190" />
+              <line x1="0" y1="160" x2="0" y2="190" />
+              <line x1="-160" y1="0" x2="-190" y2="0" />
+              <line x1="160" y1="0" x2="190" y2="0" />
+              <line x1="-113" y1="-113" x2="-134" y2="-134" />
+              <line x1="113" y1="-113" x2="134" y2="-134" />
+              <line x1="-113" y1="113" x2="-134" y2="134" />
+              <line x1="113" y1="113" x2="134" y2="134" />
+            </g>
+            <!-- Cross lines -->
+            <line x1="-160" y1="0" x2="160" y2="0" stroke="#f2f0ed" stroke-width="0.5" opacity="0.3" />
+            <line x1="0" y1="-160" x2="0" y2="160" stroke="#f2f0ed" stroke-width="0.5" opacity="0.3" />
+            <line x1="-113" y1="-113" x2="113" y2="113" stroke="#f2f0ed" stroke-width="0.5" opacity="0.2" />
+            <line x1="113" y1="-113" x2="-113" y2="113" stroke="#f2f0ed" stroke-width="0.5" opacity="0.2" />
+          </g>
+          <!-- Small gear -->
+          <g transform="translate(460,160)" opacity="0.09">
+            <circle cx="0" cy="0" r="60" fill="none" stroke="#f2f0ed" stroke-width="1" />
+            <circle cx="0" cy="0" r="14" fill="none" stroke="#d4420a" stroke-width="1.5" />
+            <line x1="0" y1="-60" x2="0" y2="-76" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="0" y1="60" x2="0" y2="76" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="-60" y1="0" x2="-76" y2="0" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="60" y1="0" x2="76" y2="0" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="-42" y1="-42" x2="-54" y2="-54" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="42" y1="-42" x2="54" y2="-54" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="-42" y1="42" x2="-54" y2="54" stroke="#f2f0ed" stroke-width="1.5" />
+            <line x1="42" y1="42" x2="54" y2="54" stroke="#f2f0ed" stroke-width="1.5" />
+          </g>
+          <!-- Grid lines -->
+          <g stroke="#f2f0ed" stroke-width="0.3" opacity="0.06">
+            <line x1="0" y1="0" x2="600" y2="0" />
+            <line x1="0" y1="100" x2="600" y2="100" />
+            <line x1="0" y1="200" x2="600" y2="200" />
+            <line x1="0" y1="300" x2="600" y2="300" />
+            <line x1="0" y1="400" x2="600" y2="400" />
+            <line x1="0" y1="500" x2="600" y2="500" />
+            <line x1="0" y1="600" x2="600" y2="600" />
+            <line x1="0" y1="700" x2="600" y2="700" />
+            <line x1="0" y1="0" x2="0" y2="700" />
+            <line x1="100" y1="0" x2="100" y2="700" />
+            <line x1="200" y1="0" x2="200" y2="700" />
+            <line x1="300" y1="0" x2="300" y2="700" />
+            <line x1="400" y1="0" x2="400" y2="700" />
+            <line x1="500" y1="0" x2="500" y2="700" />
+            <line x1="600" y1="0" x2="600" y2="700" />
+          </g>
+          <!-- Accent line -->
+          <line x1="60" y1="620" x2="280" y2="620" stroke="#d4420a" stroke-width="1.5" opacity="0.4" />
+          <line x1="60" y1="630" x2="160" y2="630" stroke="#d4420a" stroke-width="0.5" opacity="0.25" />
+        </svg>
+      </div>
+      <div class="rating-badge">
+        <div class="rating-num">4<span>.6</span></div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-label">160 Avaliações · Google</div>
+      </div>
+      <span class="vert-text">Sorocaba — SP — Brasil</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker">
+      <span class="ticker-item">Peças Originais</span>
+      <span class="ticker-item">Troca de Óleo Carro & Moto</span>
+      <span class="ticker-item">Amplo Estoque</span>
+      <span class="ticker-item">Acessórios Automotivos</span>
+      <span class="ticker-item">Atendimento Especializado</span>
+      <span class="ticker-item">Preço Justo</span>
+      <span class="ticker-item">Peças Originais</span>
+      <span class="ticker-item">Troca de Óleo Carro & Moto</span>
+      <span class="ticker-item">Amplo Estoque</span>
+      <span class="ticker-item">Acessórios Automotivos</span>
+      <span class="ticker-item">Atendimento Especializado</span>
+      <span class="ticker-item">Preço Justo</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services reveal" id="servicos">
+    <div class="section-label">O que oferecemos</div>
+    <h2 class="services-title">NOSSOS SERVIÇOS</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">⚙️</span>
+        <div class="service-name">Peças Automotivas</div>
+        <p class="service-desc">Grande variedade de peças para os mais diversos modelos de carros e motos. Bom estoque e
+          reposição rápida.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <span class="service-icon">🛢️</span>
+        <div class="service-name">Troca de Óleo</div>
+        <p class="service-desc">Serviço de troca de óleo para carro e moto com agilidade, qualidade e preço acessível.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">🚗</span>
+        <a href="pgacessorio.html"  target="_blank">acessorios</a>
+
+
+
+
+        <p class="service-desc">Variedade de acessórios para deixar seu veículo com mais conforto, segurança e estilo.
+        </p>
+      </div>
+
+    </div>
+
+
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about reveal" id="sobre">
+    <div>
+      <div class="section-label">Quem somos</div>
+      <h2 class="about-text">
+        <h2
+          style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,4vw,60px);letter-spacing:.03em;line-height:1.05;margin-bottom:28px;">
+          TRADIÇÃO E<br>CONFIANÇA</h2>
+      </h2>
+      <p style="font-size:14px;font-weight:300;color:var(--gray);line-height:1.8;max-width:380px;margin-bottom:12px;">A
+        Ramos Auto Peças é referência em Sorocaba para quem busca qualidade e variedade no mundo automotivo. Com bom
+        atendimento e estoque sólido, atendemos tanto quem cuida do próprio carro quanto mecânicos profissionais.</p>
+      <p style="font-size:14px;font-weight:300;color:var(--gray);line-height:1.8;max-width:380px;">Localizada no Jardim
+        Josane, a loja é reconhecida pelo bom atendimento e pelo preço na média do mercado — o que se reflete nas
+        centenas de avaliações positivas no Google.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-row">
+        <div class="stat-num">4<span>.6</span></div>
+        <div class="stat-label">Nota média no Google</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">160<span>+</span></div>
+        <div class="stat-label">Avaliações de clientes</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">2<span>un.</span></div>
+        <div class="stat-label">Linhas de serviço: carro e moto</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews reveal" id="avaliacoes">
+    <div class="section-label">O que dizem</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,4vw,60px);letter-spacing:.03em;line-height:1;">
+      CLIENTES<br>SATISFEITOS</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Bom atendimento, troca de óleo carro e moto, bom estoque, preço na média."</p>
+        <div class="review-author">— Cliente Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Preços bom e muita variedade de acessórios pra carro."</p>
+        <div class="review-author">— Cliente Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Atendimento rápido e peças de qualidade. Sempre que preciso, é aqui que venho."</p>
+        <div class="review-author">— Cliente Habitual</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Estoque bem variado para carro e moto. Equipe prestativa e preço competitivo."</p>
+        <div class="review-author">— Cliente Google</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact reveal" id="contato">
+    <div class="section-label">Fale conosco</div>
+    <div class="contact-grid">
+      <div class="contact-brand">
+        <div class="logo">RAMOS<br><span>AUTO PEÇAS</span></div>
+        <p>Peças, acessórios e serviços automotivos em Sorocaba. Qualidade no atendimento e estoque completo para carro
+          e moto.</p>
+      </div>
+      <div class="contact-col">
+        <h4>Contato</h4>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <p>R. Benedito Antônio Costa, 28<br>Jardim Josane<br>Sorocaba - SP, 18087-295</p>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📱</span>
+          <a href="tel:+551599612-3402">(15) 99612-3402</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">💬</span>
+          <a href="https://wa.me/55(15) 3225-4035" target="_blank">(15) 3225-4035</a>
+        </div>
+      </div>
+      <div class="contact-col">
+        <h4>Horários</h4>
+        <div class="hours-row"><span class="day">Seg – Sex</span><span class="time">08:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Sábado</span><span class="time">08:00 – 15:00</span></div>
+        <div class="hours-row"><span class="day">Domingo</span><span class="closed">08:00 – 12:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© 2025 Ramos Auto Peças — Sorocaba, SP</p>
+      <a class="maps-link" href="https://maps.google.com/?q=Ramos+Auto+Peças+Sorocaba" target="_blank">Ver no Google
+        Maps →</a>
+    </div>
+  </section>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 60);
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+</body>
+
+</html>
